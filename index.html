@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurnal Ramadhan - Musi Rawas 1447 H</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-emerald-50">
+  <div id="app" class="min-h-screen"></div>
+  <script>
+    const PRAYER_SCHEDULE = [
+      {"hari": 1, "tgl": "18 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:38", "magrib": "18:31", "isya": "19:40"},
+      {"hari": 2, "tgl": "19 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:37", "magrib": "18:30", "isya": "19:40"},
+      {"hari": 3, "tgl": "20 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:37", "magrib": "18:30", "isya": "19:40"},
+      {"hari": 4, "tgl": "21 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:36", "magrib": "18:30", "isya": "19:39"},
+      {"hari": 5, "tgl": "22 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:35", "magrib": "18:30", "isya": "19:39"},
+      {"hari": 6, "tgl": "23 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:35", "magrib": "18:30", "isya": "19:39"},
+      {"hari": 7, "tgl": "24 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:24", "asar": "15:34", "magrib": "18:29", "isya": "19:38"},
+      {"hari": 8, "tgl": "25 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:24", "asar": "15:33", "magrib": "18:29", "isya": "19:38"},
+      {"hari": 9, "tgl": "26 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:24", "asar": "15:32", "magrib": "18:29", "isya": "19:38"},
+      {"hari": 10, "tgl": "27 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:24", "asar": "15:31", "magrib": "18:28", "isya": "19:37"},
+      {"hari": 11, "tgl": "28 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:24", "asar": "15:31", "magrib": "18:28", "isya": "19:37"},
+      {"hari": 12, "tgl": "1 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:23", "asar": "15:30", "magrib": "18:28", "isya": "19:37"},
+      {"hari": 13, "tgl": "2 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:23", "asar": "15:29", "magrib": "18:28", "isya": "19:36"},
+      {"hari": 14, "tgl": "3 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:23", "asar": "15:28", "magrib": "18:27", "isya": "19:36"},
+      {"hari": 15, "tgl": "4 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:23", "asar": "15:27", "magrib": "18:27", "isya": "19:35"},
+      {"hari": 16, "tgl": "5 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:22", "asar": "15:26", "magrib": "18:27", "isya": "19:35"},
+      {"hari": 17, "tgl": "6 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:22", "asar": "15:25", "magrib": "18:26", "isya": "19:35"},
+      {"hari": 18, "tgl": "7 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:22", "asar": "15:24", "magrib": "18:26", "isya": "19:34"},
+      {"hari": 19, "tgl": "8 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:22", "asar": "15:23", "magrib": "18:26", "isya": "19:34"},
+      {"hari": 20, "tgl": "9 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:21", "asar": "15:22", "magrib": "18:25", "isya": "19:34"},
+      {"hari": 21, "tgl": "10 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:21", "asar": "15:21", "magrib": "18:25", "isya": "19:33"},
+      {"hari": 22, "tgl": "11 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:21", "asar": "15:21", "magrib": "18:25", "isya": "19:33"},
+      {"hari": 23, "tgl": "12 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:21", "asar": "15:21", "magrib": "18:24", "isya": "19:32"},
+      {"hari": 24, "tgl": "13 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:20", "asar": "15:22", "magrib": "18:24", "isya": "19:32"},
+      {"hari": 25, "tgl": "14 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:20", "asar": "15:22", "magrib": "18:23", "isya": "19:32"},
+      {"hari": 26, "tgl": "15 Mar 2026", "imsak": "04:48", "subuh": "04:58", "zuhur": "12:20", "asar": "15:22", "magrib": "18:23", "isya": "19:31"},
+      {"hari": 27, "tgl": "16 Mar 2026", "imsak": "04:48", "subuh": "04:58", "zuhur": "12:20", "asar": "15:23", "magrib": "18:23", "isya": "19:31"},
+      {"hari": 28, "tgl": "17 Mar 2026", "imsak": "04:48", "subuh": "04:58", "zuhur": "12:19", "asar": "15:23", "magrib": "18:22", "isya": "19:30"},
+      {"hari": 29, "tgl": "18 Mar 2026", "imsak": "04:48", "subuh": "04:58", "zuhur": "12:19", "asar": "15:23", "magrib": "18:22", "isya": "19:30"},
+      {"hari": 30, "tgl": "19 Mar 2026", "imsak": "04:48", "subuh": "04:58", "zuhur": "12:19", "asar": "15:24", "magrib": "18:22", "isya": "19:30"}
+    ];
+
+    const DOA_HARIAN = [
+      { doa: "Niat Puasa Ramadhan", arab: "نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى", latin: "Nawaitu shauma ghadin 'an ada'i fardhi syahri Ramadhana hadzihis sanati lillahi ta'ala", arti: "Aku berniat puasa esok hari untuk menunaikan kewajiban bulan Ramadhan tahun ini karena Allah Ta'ala." },
+      { doa: "Doa Buka Puasa", arab: "اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ", latin: "Allahumma laka shumtu wa bika amantu wa 'ala rizqika afthartu", arti: "Ya Allah, untuk-Mu aku berpuasa, dan kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka." },
+      { doa: "Doa Memohon Ampunan", arab: "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي", latin: "Allahumma innaka 'afuwwun tuhibbul 'afwa fa'fu 'anni", arti: "Ya Allah, sesungguhnya Engkau Maha Pengampun, Engkau menyukai ampunan, maka ampunilah aku." }
+    ];
+
+    const STORAGE_NAME_KEY = "ramadhan_user_name";
+    const STORAGE_TRACKER_KEY = "ramadhan_tracker_data";
+    const STORAGE_CSV_KEY = "ramadhan_csv_backup";
+
+    const defaultDayState = {
+      puasa: false,
+      sh_subuh: false,
+      sh_zuhur: false,
+      sh_asar: false,
+      sh_magrib: false,
+      sh_isya: false,
+      tarawih: false,
+      tadarus: false
+    };
+
+    const state = {
+      userName: "",
+      isFirstOpen: true,
+      activeTab: "tracking",
+      trackerData: {},
+      selectedDay: null
+    };
+
+    function loadState() {
+      try {
+        const savedName = localStorage.getItem(STORAGE_NAME_KEY) || "";
+        const savedTrackerRaw = localStorage.getItem(STORAGE_TRACKER_KEY);
+        const savedTracker = savedTrackerRaw ? JSON.parse(savedTrackerRaw) : {};
+        state.userName = savedName;
+        state.trackerData = savedTracker || {};
+        state.isFirstOpen = !savedName;
+      } catch (e) {
+        state.userName = "";
+        state.trackerData = {};
+        state.isFirstOpen = true;
+      }
+    }
+
+    function buildCsvString() {
+      const lines = [];
+      const name = state.userName || "";
+      const safeName = '"' + name.replace(/"/g, '""') + '"';
+      lines.push("userName," + safeName);
+      lines.push("hari,tgl,puasa,sh_subuh,sh_zuhur,sh_asar,sh_magrib,sh_isya,tarawih,tadarus");
+      PRAYER_SCHEDULE.forEach(function (d) {
+        const dayData = state.trackerData[d.hari] || {};
+        function mark(v) {
+          return v ? "1" : "0";
+        }
+        const cols = [
+          String(d.hari),
+          '"' + String(d.tgl).replace(/"/g, '""') + '"',
+          mark(dayData.puasa),
+          mark(dayData.sh_subuh),
+          mark(dayData.sh_zuhur),
+          mark(dayData.sh_asar),
+          mark(dayData.sh_magrib),
+          mark(dayData.sh_isya),
+          mark(dayData.tarawih),
+          mark(dayData.tadarus)
+        ];
+        lines.push(cols.join(","));
+      });
+      return lines.join("\n");
+    }
+
+    function updateCsvBackup() {
+      try {
+        const csv = buildCsvString();
+        localStorage.setItem(STORAGE_CSV_KEY, csv);
+      } catch (e) {}
+    }
+
+    function saveName() {
+      try {
+        localStorage.setItem(STORAGE_NAME_KEY, state.userName || "");
+        updateCsvBackup();
+      } catch (e) {}
+    }
+
+    function saveTracker() {
+      try {
+        localStorage.setItem(STORAGE_TRACKER_KEY, JSON.stringify(state.trackerData || {}));
+        updateCsvBackup();
+      } catch (e) {}
+    }
+
+    function getSholatProgress(dayNumber) {
+      const data = state.trackerData[dayNumber] || {};
+      const keys = ["sh_subuh", "sh_zuhur", "sh_asar", "sh_magrib", "sh_isya"];
+      let done = 0;
+      for (let i = 0; i < keys.length; i += 1) {
+        if (data[keys[i]]) {
+          done += 1;
+        }
+      }
+      return done;
+    }
+
+    function ensureDay(dayNumber) {
+      if (!state.trackerData[dayNumber]) {
+        state.trackerData[dayNumber] = Object.assign({}, defaultDayState);
+      }
+      return state.trackerData[dayNumber];
+    }
+
+    function toggleIbadah(dayNumber, field) {
+      const day = ensureDay(dayNumber);
+      day[field] = !day[field];
+      saveTracker();
+      renderApp();
+    }
+
+    function parseCsv(text) {
+      const rawLines = text.split(/\r?\n/);
+      const lines = [];
+      for (let i = 0; i < rawLines.length; i += 1) {
+        const trimmed = rawLines[i].trim();
+        if (trimmed) {
+          lines.push(trimmed);
+        }
+      }
+      if (!lines.length) {
+        throw new Error("Empty CSV");
+      }
+      let userName = "";
+      let headerIndex = 0;
+      if (lines[0].toLowerCase().indexOf("username") === 0) {
+        const parts = lines[0].split(",");
+        const namePart = parts.slice(1).join(",");
+        const unquoted = namePart.replace(/^"/, "").replace(/"$/, "").replace(/""/g, '"');
+        userName = unquoted.trim();
+        headerIndex = 1;
+      }
+      if (headerIndex >= lines.length) {
+        return { userName, trackerData: {} };
+      }
+      const headerParts = lines[headerIndex].split(",");
+      if (!headerParts[0] || headerParts[0].trim().toLowerCase() !== "hari") {
+        throw new Error("Invalid CSV header");
+      }
+      const trackerData = {};
+      for (let i = headerIndex + 1; i < lines.length; i += 1) {
+        const cols = lines[i].split(",");
+        const dayNumber = parseInt(cols[0], 10);
+        if (!dayNumber || Number.isNaN(dayNumber)) {
+          continue;
+        }
+        function toBool(index) {
+          const v = cols[index] || "";
+          return v === "1" || v.toLowerCase() === "true";
+        }
+        trackerData[dayNumber] = {
+          puasa: toBool(2),
+          sh_subuh: toBool(3),
+          sh_zuhur: toBool(4),
+          sh_asar: toBool(5),
+          sh_magrib: toBool(6),
+          sh_isya: toBool(7),
+          tarawih: toBool(8),
+          tadarus: toBool(9)
+        };
+      }
+      return { userName, trackerData };
+    }
+
+    function handleImportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const text = event.target.result;
+        let data = null;
+        let jsonError = null;
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          jsonError = e;
+        }
+        if (!data) {
+          try {
+            data = parseCsv(text);
+          } catch (e) {
+            alert("Gagal mengimpor data. Format file salah.");
+            return;
+          }
+        }
+        if (data.userName !== undefined) {
+          state.userName = data.userName || "";
+          state.isFirstOpen = !state.userName ? true : false;
+          saveName();
+        }
+        if (data.trackerData) {
+          state.trackerData = data.trackerData || {};
+          saveTracker();
+        }
+        alert("Data berhasil diimpor");
+        renderApp();
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCsv() {
+      const csv = buildCsvString();
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Jurnal_Ramadhan_" + (state.userName || "Anak_Sholih") + ".csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderInitial(root) {
+      root.innerHTML = `
+        <div class="min-h-screen bg-emerald-50 flex items-center justify-center p-6 font-sans">
+          <div class="bg-white p-8 rounded-3xl shadow-xl w-full max-w-md text-center border-b-8 border-emerald-200">
+            <div class="flex justify-center mb-6">
+              <div class="bg-emerald-100 p-4 rounded-full text-emerald-600 text-3xl">
+                🌙
+              </div>
+            </div>
+            <h1 class="text-2xl font-bold text-emerald-800 mb-2">Jurnal Ramadhan</h1>
+            <p class="text-emerald-600 mb-8">Kabupaten Musi Rawas</p>
+            <form id="initial-form" class="space-y-4">
+              <input 
+                id="name-input"
+                type="text" 
+                placeholder="Siapa namamu?" 
+                required
+                class="w-full p-4 rounded-2xl border-2 border-emerald-100 focus:border-emerald-500 focus:outline-none transition-all text-center text-lg bg-emerald-50/30"
+              />
+              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-2xl transition-all shadow-lg">
+                Mulai Sekarang
+              </button>
+            </form>
+            <div class="mt-6 pt-6 border-t border-emerald-50">
+              <label class="text-sm text-emerald-500 cursor-pointer hover:underline flex items-center justify-center gap-2">
+                <span>📂</span>
+                <span>Impor data lama</span>
+                <input id="import-input" type="file" accept=".csv,.json,.txt" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const form = document.getElementById("initial-form");
+      const nameInput = document.getElementById("name-input");
+      const importInput = document.getElementById("import-input");
+
+      if (form && nameInput) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const name = nameInput.value.trim();
+          if (!name) return;
+          state.userName = name;
+          state.isFirstOpen = false;
+          saveName();
+          renderApp();
+        });
+      }
+
+      if (importInput) {
+        importInput.addEventListener("change", function () {
+          const file = importInput.files && importInput.files[0];
+          handleImportFile(file);
+        });
+      }
+    }
+
+    function buildDaysGridHtml() {
+      return PRAYER_SCHEDULE.map(function (day) {
+        const dayNumber = day.hari;
+        const dayData = state.trackerData[dayNumber] || {};
+        const sholatDone = getSholatProgress(dayNumber);
+        const isSelected = state.selectedDay === dayNumber;
+        const hasPuasa = !!dayData.puasa;
+        let variant;
+        if (isSelected) {
+          variant = "bg-emerald-600 border-emerald-600 text-white shadow-md";
+        } else if (hasPuasa) {
+          variant = "bg-white border-emerald-500 shadow-sm";
+        } else {
+          variant = "bg-white border-emerald-100 opacity-80";
+        }
+        const dots = [1, 2, 3, 4, 5]
+          .map(function (i) {
+            const filled = i <= sholatDone;
+            const color = filled ? (isSelected ? "bg-white" : "bg-emerald-500") : "bg-slate-200";
+            return '<div class="w-1.5 h-1.5 rounded-full ' + color + '"></div>';
+          })
+          .join("");
+        const check = hasPuasa
+          ? '<div class="absolute -top-1 -right-1 bg-emerald-500 text-white rounded-full p-0.5 shadow-sm text-[10px]">✓</div>'
+          : "";
+        return (
+          '<button class="h-24 rounded-2xl flex flex-col items-center justify-center border-2 transition-all relative ' +
+          variant +
+          '" data-day="' +
+          dayNumber +
+          '">' +
+          '<span class="text-[10px] opacity-60 font-bold uppercase">Hari</span>' +
+          '<span class="text-xl font-black">' +
+          dayNumber +
+          "</span>" +
+          '<div class="flex gap-0.5 mt-1">' +
+          dots +
+          "</div>" +
+          check +
+          "</button>"
+        );
+      }).join("");
+    }
+
+    function buildPrintRowsHtml() {
+      return PRAYER_SCHEDULE.map(function (d) {
+        const dayData = state.trackerData[d.hari] || {};
+        function mark(v) {
+          return v ? "✓" : "-";
+        }
+        return (
+          "<tr>" +
+          '<td class="border border-slate-300 p-2 text-center">' + d.hari + "</td>" +
+          '<td class="border border-slate-300 p-2 text-center">' + mark(dayData.puasa) + "</td>" +
+          '<td class="border border-slate-300 p-2 text-center">' + mark(dayData.sh_subuh) + "</td>" +
+          '<td class="border border-slate-300 p-2 text-center">' + mark(dayData.sh_zuhur) + "</td>" +
+          '<td class="border border-slate-300 p-2 text-center">' + mark(dayData.sh_asar) + "</td>" +
+          '<td class="border border-slate-300 p-2 text-center">' + mark(dayData.sh_magrib) + "</td>" +
+          '<td class="border border-slate-300 p-2 text-center">' + mark(dayData.sh_isya) + "</td>" +
+          '<td class="border border-slate-300 p-2 text-center">' + mark(dayData.tarawih) + "</td>" +
+          '<td class="border border-slate-300 p-2 text-center">' + mark(dayData.tadarus) + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+    }
+
+    function buildDoaHtml() {
+      return DOA_HARIAN.map(function (item) {
+        return (
+          '<div class="bg-white p-6 rounded-[2.5rem] shadow-sm border-2 border-emerald-100 space-y-4">' +
+          '<div class="flex items-center gap-2 text-emerald-600 font-bold bg-emerald-50 w-fit px-4 py-1 rounded-full">' +
+          '<span class="text-sm">' + item.doa + "</span>" +
+          "</div>" +
+          '<p class="text-right text-2xl font-serif leading-loose text-emerald-900 pr-2" dir="rtl">' +
+          item.arab +
+          "</p>" +
+          '<div class="space-y-2 pt-2">' +
+          '<p class="text-xs italic text-emerald-700">' + item.latin + "</p>" +
+          '<p class="text-sm text-slate-600">"' + item.arti + '"</p>' +
+          "</div>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    function buildModalHtml() {
+      if (!state.selectedDay) return "";
+      const dayNumber = state.selectedDay;
+      const dayInfo = PRAYER_SCHEDULE.find(function (d) { return d.hari === dayNumber; });
+      const tanggal = dayInfo ? dayInfo.tgl : "";
+      const dayData = state.trackerData[dayNumber] || {};
+      const shProgress = getSholatProgress(dayNumber);
+      const shButtons = [
+        { id: "sh_subuh", label: "Subuh" },
+        { id: "sh_zuhur", label: "Zuhur" },
+        { id: "sh_asar", label: "Asar" },
+        { id: "sh_magrib", label: "Magrib" },
+        { id: "sh_isya", label: "Isya" }
+      ].map(function (sh) {
+        const active = !!dayData[sh.id];
+        const classes = active
+          ? "p-4 rounded-2xl border-2 flex items-center justify-between transition-all bg-emerald-600 border-emerald-600 text-white shadow-sm"
+          : "p-4 rounded-2xl border-2 flex items-center justify-between transition-all bg-white border-emerald-50 text-slate-400";
+        const indicator = active
+          ? '<span class="w-5 h-5 rounded-full bg-white text-emerald-600 flex items-center justify-center text-xs">✓</span>'
+          : '<span class="w-5 h-5 rounded-full border-2 border-slate-100"></span>';
+        return (
+          '<button class="' + classes + '" data-sholat="' + sh.id + '">' +
+          '<span class="font-bold">' + sh.label + "</span>" +
+          indicator +
+          "</button>"
+        );
+      }).join("");
+
+      const sunnahButtons = [
+        { id: "tarawih", label: "Tarawih", icon: "🌙" },
+        { id: "tadarus", label: "Tadarus", icon: "📖" }
+      ].map(function (item) {
+        const active = !!dayData[item.id];
+        const classes = active
+          ? "p-4 rounded-2xl border-2 flex flex-col items-center gap-2 transition-all bg-emerald-100 border-emerald-200 text-emerald-700"
+          : "p-4 rounded-2xl border-2 flex flex-col items-center gap-2 transition-all bg-white border-slate-100 text-slate-400";
+        return (
+          '<button class="' + classes + '" data-sunnah="' + item.id + '">' +
+          '<span class="text-lg">' + item.icon + "</span>" +
+          '<span class="font-bold text-sm">' + item.label + "</span>" +
+          "</button>"
+        );
+      }).join("");
+
+      return (
+        '<div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6">' +
+        '<div class="absolute inset-0 bg-emerald-900/40" data-close-modal="backdrop"></div>' +
+        '<div class="relative bg-white w-full max-w-lg rounded-t-[3rem] sm:rounded-[3rem] p-6 pb-12 sm:pb-8 shadow-2xl max-h-[90vh] overflow-y-auto">' +
+        '<div class="flex justify-between items-start mb-6">' +
+        '<div>' +
+        '<h4 class="text-2xl font-black text-emerald-800">Hari ke-' + dayNumber + "</h4>" +
+        '<p class="text-emerald-500 font-medium">' + tanggal + "</p>" +
+        "</div>" +
+        '<button class="p-2 bg-slate-100 rounded-full text-slate-400" data-close-modal="button">✕</button>' +
+        "</div>" +
+        '<div class="space-y-6">' +
+        '<div>' +
+        '<p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-3">Utama</p>' +
+        '<button class="' +
+        (dayData.puasa
+          ? "w-full p-5 rounded-3xl border-2 flex items-center gap-4 transition-all bg-amber-500 border-amber-500 text-white shadow-lg shadow-amber-100"
+          : "w-full p-5 rounded-3xl border-2 flex items-center gap-4 transition-all bg-white border-slate-100 text-slate-500") +
+        '" data-toggle="puasa">' +
+        '<span class="text-xl">☀️</span>' +
+        '<span class="font-bold text-lg">Puasa Ramadhan</span>' +
+        "</button>" +
+        "</div>" +
+        '<div>' +
+        '<p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-3">Sholat Fardhu (' + shProgress + "/5)</p>" +
+        '<div class="grid grid-cols-1 gap-2">' +
+        shButtons +
+        "</div>" +
+        "</div>" +
+        '<div>' +
+        '<p class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-3">Sunnah & Tilawah</p>' +
+        '<div class="grid grid-cols-2 gap-3">' +
+        sunnahButtons +
+        "</div>" +
+        "</div>" +
+        "</div>" +
+        '<button class="w-full mt-8 py-4 bg-emerald-600 text-white rounded-2xl font-black uppercase tracking-widest hover:bg-emerald-700 transition-colors shadow-lg" data-close-modal="button">Selesai</button>' +
+        "</div>" +
+        "</div>"
+      );
+    }
+
+    function renderMain(root) {
+      const printRows = buildPrintRowsHtml();
+      const daysGrid = buildDaysGridHtml();
+      const doaHtml = buildDoaHtml();
+      const modalHtml = buildModalHtml();
+      const today = PRAYER_SCHEDULE[0];
+      let tabContent = "";
+
+      if (state.activeTab === "tracking") {
+        tabContent =
+          '<div class="space-y-4">' +
+          '<div class="flex items-center justify-between mb-4">' +
+          '<h3 class="text-lg font-bold text-emerald-900 flex items-center gap-2">' +
+          '<span class="text-amber-500 text-xl">★</span>' +
+          '<span>Tracker Ibadah</span>' +
+          "</h3>" +
+          '<span class="bg-emerald-100 text-emerald-700 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-widest">1447 H</span>' +
+          "</div>" +
+          '<div class="grid grid-cols-4 sm:grid-cols-5 gap-3">' +
+          daysGrid +
+          "</div>" +
+          "</div>";
+      } else if (state.activeTab === "prayer") {
+        tabContent =
+          '<div class="space-y-6">' +
+          '<div class="bg-white p-6 rounded-[2.5rem] shadow-sm border-2 border-emerald-100">' +
+          '<div class="flex items-center gap-2 text-emerald-800 mb-6 font-bold">' +
+          '<span class="text-emerald-600 text-lg">📍</span>' +
+          '<span>Musi Rawas, Sumsel</span>' +
+          "</div>" +
+          '<div class="space-y-4">' +
+          '<div class="text-center mb-8 bg-emerald-50 py-4 rounded-3xl">' +
+          '<p class="text-emerald-700 text-xs font-bold uppercase tracking-widest mb-1">' + today.tgl + "</p>" +
+          '<h4 class="text-3xl font-black text-emerald-800 tracking-tight">Hari ke-' + today.hari + "</h4>" +
+          "</div>" +
+          '<div class="grid grid-cols-2 gap-4">' +
+          ["imsak", "subuh", "zuhur", "asar", "magrib", "isya"]
+            .map(function (key) {
+              const label = key.charAt(0).toUpperCase() + key.slice(1);
+              return (
+                '<div class="bg-white p-4 rounded-3xl border border-emerald-50 flex flex-col items-center justify-center shadow-sm">' +
+                '<span class="text-slate-400 text-[10px] font-bold uppercase mb-1">' + label + "</span>" +
+                '<span class="font-black text-emerald-700 text-lg">' + today[key] + "</span>" +
+                "</div>"
+              );
+            })
+            .join("") +
+          "</div>" +
+          "</div>" +
+          "</div>" +
+          "</div>";
+      } else if (state.activeTab === "dua") {
+        tabContent =
+          '<div class="space-y-4">' +
+          '<h3 class="text-lg font-bold text-emerald-900 mb-4">Do&apos;a Harian</h3>' +
+          doaHtml +
+          "</div>";
+      } else if (state.activeTab === "backup") {
+        tabContent =
+          '<div class="space-y-4">' +
+          '<h3 class="text-lg font-bold text-emerald-900 mb-4">Pusat Data</h3>' +
+          '<div class="bg-white rounded-[2.5rem] border-2 border-emerald-100 overflow-hidden">' +
+          '<button data-export-csv class="w-full p-6 flex items-center justify-between hover:bg-emerald-50 border-b border-emerald-50 group">' +
+          '<div class="flex items-center gap-4">' +
+          '<div class="p-3 bg-blue-100 text-blue-600 rounded-2xl group-hover:scale-110 transition-transform">⬇️</div>' +
+          '<div class="text-left">' +
+          '<p class="font-bold text-slate-800">Backup (.csv)</p>' +
+          '<p class="text-xs text-slate-400">Simpan progress ke file CSV</p>' +
+          "</div>" +
+          "</div>" +
+          '<span class="text-slate-300">›</span>' +
+          "</button>" +
+          '<label class="w-full p-6 flex items-center justify-between hover:bg-emerald-50 border-b border-emerald-50 cursor-pointer group">' +
+          '<div class="flex items-center gap-4">' +
+          '<div class="p-3 bg-amber-100 text-amber-600 rounded-2xl group-hover:scale-110 transition-transform">⬆️</div>' +
+          '<div class="text-left">' +
+          '<p class="font-bold text-slate-800">Impor Data</p>' +
+          '<p class="text-xs text-slate-400">Gunakan file backup lama</p>' +
+          "</div>" +
+          "</div>" +
+          '<input id="import-input-main" type="file" accept=".csv,.json,.txt" class="hidden" />' +
+          '<span class="text-slate-300">›</span>' +
+          "</label>" +
+          '<button data-print-rekap class="w-full p-6 flex items-center justify-between hover:bg-emerald-50 group">' +
+          '<div class="flex items-center gap-4">' +
+          '<div class="p-3 bg-rose-100 text-rose-600 rounded-2xl group-hover:scale-110 transition-transform">📄</div>' +
+          '<div class="text-left">' +
+          '<p class="font-bold text-slate-800">Rekap Ibadah</p>' +
+          '<p class="text-xs text-slate-400">Cetak atau simpan PDF</p>' +
+          "</div>" +
+          "</div>" +
+          '<span class="text-slate-300">›</span>' +
+          "</button>" +
+          "</div>" +
+          "</div>";
+      }
+
+      root.innerHTML = `
+        <div class="min-h-screen bg-emerald-50 pb-24 font-sans text-slate-800 overflow-x-hidden">
+          <div class="hidden print:block p-8">
+            <h1 class="text-2xl font-bold mb-4 text-center">Rekap Ibadah Ramadhan: ${state.userName || ""}</h1>
+            <table class="w-full border-collapse border border-slate-300">
+              <thead>
+                <tr class="bg-slate-100">
+                  <th class="border border-slate-300 p-2 text-center">Hari</th>
+                  <th class="border border-slate-300 p-2 text-center">Puasa</th>
+                  <th class="border border-slate-300 p-2 text-center">Subuh</th>
+                  <th class="border border-slate-300 p-2 text-center">Zuhur</th>
+                  <th class="border border-slate-300 p-2 text-center">Asar</th>
+                  <th class="border border-slate-300 p-2 text-center">Magrib</th>
+                  <th class="border border-slate-300 p-2 text-center">Isya</th>
+                  <th class="border border-slate-300 p-2 text-center">Tarawih</th>
+                  <th class="border border-slate-300 p-2 text-center">Tadarus</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${printRows}
+              </tbody>
+            </table>
+          </div>
+          <div class="print:hidden">
+            <header class="bg-emerald-600 p-6 rounded-b-[3rem] shadow-lg relative overflow-hidden">
+              <div class="absolute top-[-20px] right-[-20px] text-emerald-500 opacity-20 text-[80px]">
+                🌙
+              </div>
+              <div class="relative z-10 flex items-center gap-4 text-white">
+                <div class="bg-white/20 p-3 rounded-2xl">
+                  <span class="text-xl">👤</span>
+                </div>
+                <div>
+                  <p class="text-emerald-100 text-xs">Marhaban ya Ramadhan,</p>
+                  <h2 class="text-xl font-bold">${state.userName || "Sahabat Sholeh"}</h2>
+                </div>
+              </div>
+            </header>
+            <main class="p-6 max-w-2xl mx-auto">
+              ${tabContent}
+            </main>
+            ${modalHtml}
+            <nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-xl border-t border-emerald-100 px-6 py-4 z-50">
+              <div class="max-w-md mx-auto flex justify-between items-center">
+                <button data-tab="tracking" class="flex flex-col items-center gap-1 ${state.activeTab === "tracking" ? "text-emerald-600 scale-110" : "text-slate-300"}">
+                  <span>📅</span>
+                  <span class="text-[10px] font-bold uppercase tracking-tighter">Ibadah</span>
+                </button>
+                <button data-tab="prayer" class="flex flex-col items-center gap-1 ${state.activeTab === "prayer" ? "text-emerald-600 scale-110" : "text-slate-300"}">
+                  <span>⏰</span>
+                  <span class="text-[10px] font-bold uppercase tracking-tighter">Jadwal</span>
+                </button>
+                <button data-tab="dua" class="flex flex-col items-center gap-1 ${state.activeTab === "dua" ? "text-emerald-600 scale-110" : "text-slate-300"}">
+                  <span>📖</span>
+                  <span class="text-[10px] font-bold uppercase tracking-tighter">Doa</span>
+                </button>
+                <button data-tab="backup" class="flex flex-col items-center gap-1 ${state.activeTab === "backup" ? "text-emerald-600 scale-110" : "text-slate-300"}">
+                  <span>⚙️</span>
+                  <span class="text-[10px] font-bold uppercase tracking-tighter">Data</span>
+                </button>
+              </div>
+            </nav>
+          </div>
+        </div>
+      `;
+
+      const dayButtons = root.querySelectorAll("[data-day]");
+      dayButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const dayNumber = parseInt(btn.getAttribute("data-day"), 10);
+          state.selectedDay = dayNumber;
+          renderApp();
+        });
+      });
+
+      const tabButtons = root.querySelectorAll("[data-tab]");
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tab = btn.getAttribute("data-tab");
+          state.activeTab = tab;
+          renderApp();
+        });
+      });
+
+      const exportButton = root.querySelector("[data-export-csv]");
+      if (exportButton) {
+        exportButton.addEventListener("click", function () {
+          exportCsv();
+        });
+      }
+
+      const importInputMain = document.getElementById("import-input-main");
+      if (importInputMain) {
+        importInputMain.addEventListener("change", function () {
+          const file = importInputMain.files && importInputMain.files[0];
+          handleImportFile(file);
+        });
+      }
+
+      const printButton = root.querySelector("[data-print-rekap]");
+      if (printButton) {
+        printButton.addEventListener("click", function () {
+          window.print();
+        });
+      }
+
+      const modalElement = root.querySelector("[data-close-modal]");
+      if (modalElement) {
+        const backdrop = root.querySelector('[data-close-modal="backdrop"]');
+        const closeButtons = root.querySelectorAll('[data-close-modal="button"]');
+        if (backdrop) {
+          backdrop.addEventListener("click", function () {
+            state.selectedDay = null;
+            renderApp();
+          });
+        }
+        closeButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.selectedDay = null;
+            renderApp();
+          });
+        });
+
+        const puasaButton = root.querySelector('[data-toggle="puasa"]');
+        if (puasaButton) {
+          puasaButton.addEventListener("click", function () {
+            toggleIbadah(state.selectedDay, "puasa");
+          });
+        }
+
+        const shButtons = root.querySelectorAll("[data-sholat]");
+        shButtons.forEach(function (btn) {
+          const id = btn.getAttribute("data-sholat");
+          btn.addEventListener("click", function () {
+            toggleIbadah(state.selectedDay, id);
+          });
+        });
+
+        const sunnahButtons = root.querySelectorAll("[data-sunnah]");
+        sunnahButtons.forEach(function (btn) {
+          const id = btn.getAttribute("data-sunnah");
+          btn.addEventListener("click", function () {
+            toggleIbadah(state.selectedDay, id);
+          });
+        });
+      }
+    }
+
+    function renderApp() {
+      const root = document.getElementById("app");
+      if (!root) return;
+      if (state.isFirstOpen) {
+        renderInitial(root);
+      } else {
+        renderMain(root);
+      }
+    }
+
+    loadState();
+    renderApp();
+  </script>
+</body>
+</html>
+
+<!--
+import React, { useState, useEffect } from 'react';
+import { 
+  Moon, Sun, Calendar, BookOpen, Settings, CheckCircle2, 
+  Download, Upload, FileText, ChevronRight, User, Clock,
+  MapPin, Heart, Star, Sparkles, X, Coffee
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+// --- DATA JADWAL SHOLAT (MUSI RAWAS 2026) ---
+const PRAYER_SCHEDULE = [
+  {"hari": 1, "tgl": "18 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:38", "magrib": "18:31", "isya": "19:40"},
+  {"hari": 2, "tgl": "19 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:37", "magrib": "18:30", "isya": "19:40"},
+  {"hari": 3, "tgl": "20 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:37", "magrib": "18:30", "isya": "19:40"},
+  {"hari": 4, "tgl": "21 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:36", "magrib": "18:30", "isya": "19:39"},
+  {"hari": 5, "tgl": "22 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:35", "magrib": "18:30", "isya": "19:39"},
+  {"hari": 6, "tgl": "23 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:25", "asar": "15:35", "magrib": "18:30", "isya": "19:39"},
+  {"hari": 7, "tgl": "24 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:24", "asar": "15:34", "magrib": "18:29", "isya": "19:38"},
+  {"hari": 8, "tgl": "25 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:24", "asar": "15:33", "magrib": "18:29", "isya": "19:38"},
+  {"hari": 9, "tgl": "26 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:24", "asar": "15:32", "magrib": "18:29", "isya": "19:38"},
+  {"hari": 10, "tgl": "27 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:24", "asar": "15:31", "magrib": "18:28", "isya": "19:37"},
+  {"hari": 11, "tgl": "28 Feb 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:24", "asar": "15:31", "magrib": "18:28", "isya": "19:37"},
+  {"hari": 12, "tgl": "1 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:23", "asar": "15:30", "magrib": "18:28", "isya": "19:37"},
+  {"hari": 13, "tgl": "2 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:23", "asar": "15:29", "magrib": "18:28", "isya": "19:36"},
+  {"hari": 14, "tgl": "3 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:23", "asar": "15:28", "magrib": "18:27", "isya": "19:36"},
+  {"hari": 15, "tgl": "4 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:23", "asar": "15:27", "magrib": "18:27", "isya": "19:35"},
+  {"hari": 16, "tgl": "5 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:22", "asar": "15:26", "magrib": "18:27", "isya": "19:35"},
+  {"hari": 17, "tgl": "6 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:22", "asar": "15:25", "magrib": "18:26", "isya": "19:35"},
+  {"hari": 18, "tgl": "7 Mar 2026", "imsak": "04:50", "subuh": "05:00", "zuhur": "12:22", "asar": "15:24", "magrib": "18:26", "isya": "19:34"},
+  {"hari": 19, "tgl": "8 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:22", "asar": "15:23", "magrib": "18:26", "isya": "19:34"},
+  {"hari": 20, "tgl": "9 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:21", "asar": "15:22", "magrib": "18:25", "isya": "19:34"},
+  {"hari": 21, "tgl": "10 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:21", "asar": "15:21", "magrib": "18:25", "isya": "19:33"},
+  {"hari": 22, "tgl": "11 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:21", "asar": "15:21", "magrib": "18:25", "isya": "19:33"},
+  {"hari": 23, "tgl": "12 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:21", "asar": "15:21", "magrib": "18:24", "isya": "19:32"},
+  {"hari": 24, "tgl": "13 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:20", "asar": "15:22", "magrib": "18:24", "isya": "19:32"},
+  {"hari": 25, "tgl": "14 Mar 2026", "imsak": "04:49", "subuh": "04:59", "zuhur": "12:20", "asar": "15:22", "magrib": "18:23", "isya": "19:32"},
+  {"hari": 26, "tgl": "15 Mar 2026", "imsak": "04:48", "subuh": "04:58", "zuhur": "12:20", "asar": "15:22", "magrib": "18:23", "isya": "19:31"},
+  {"hari": 27, "tgl": "16 Mar 2026", "imsak": "04:48", "subuh": "04:58", "zuhur": "12:20", "asar": "15:23", "magrib": "18:23", "isya": "19:31"},
+  {"hari": 28, "tgl": "17 Mar 2026", "imsak": "04:48", "subuh": "04:58", "zuhur": "12:19", "asar": "15:23", "magrib": "18:22", "isya": "19:30"},
+  {"hari": 29, "tgl": "18 Mar 2026", "imsak": "04:48", "subuh": "04:58", "zuhur": "12:19", "asar": "15:23", "magrib": "18:22", "isya": "19:30"},
+  {"hari": 30, "tgl": "19 Mar 2026", "imsak": "04:48", "subuh": "04:58", "zuhur": "12:19", "asar": "15:24", "magrib": "18:22", "isya": "19:30"}
+];
+
+const DOA_HARIAN = [
+  { doa: "Niat Puasa Ramadhan", arab: "نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى", latin: "Nawaitu shauma ghadin 'an ada'i fardhi syahri Ramadhana hadzihis sanati lillahi ta'ala", arti: "Aku berniat puasa esok hari untuk menunaikan kewajiban bulan Ramadhan tahun ini karena Allah Ta'ala." },
+  { doa: "Doa Buka Puasa", arab: "اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ", latin: "Allahumma laka shumtu wa bika amantu wa 'ala rizqika afthartu", arti: "Ya Allah, untuk-Mu aku berpuasa, dan kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka." },
+  { doa: "Doa Memohon Ampunan", arab: "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي", latin: "Allahumma innaka 'afuwwun tuhibbul 'afwa fa'fu 'anni", arti: "Ya Allah, sesungguhnya Engkau Maha Pengampun, Engkau menyukai ampunan, maka ampunilah aku." }
+];
+
+export default function App() {
+  const [userName, setUserName] = useState(() => localStorage.getItem('ramadhan_user_name') || '');
+  const [isFirstOpen, setIsFirstOpen] = useState(!localStorage.getItem('ramadhan_user_name'));
+  const [activeTab, setActiveTab] = useState('tracking');
+  const [trackerData, setTrackerData] = useState(() => {
+    try {
+      const saved = localStorage.getItem('ramadhan_tracker_data');
+      return saved ? JSON.parse(saved) : {};
+    } catch (e) {
+      return {};
+    }
+  });
+  const [selectedDay, setSelectedDay] = useState(null);
+
+  useEffect(() => {
+    if (userName) localStorage.setItem('ramadhan_user_name', userName);
+  }, [userName]);
+
+  useEffect(() => {
+    localStorage.setItem('ramadhan_tracker_data', JSON.stringify(trackerData));
+  }, [trackerData]);
+
+  const handleInitialSubmit = (e) => {
+    e.preventDefault();
+    const name = e.target.name.value.trim();
+    if (name) {
+      setUserName(name);
+      setIsFirstOpen(false);
+    }
+  };
+
+  const handleImport = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.userName) setUserName(data.userName);
+          if (data.trackerData) setTrackerData(data.trackerData);
+          setIsFirstOpen(false);
+          alert('Data berhasil diimpor!');
+        } catch (err) {
+          alert('Gagal mengimpor data. Format file salah.');
+        }
+      };
+      reader.readAsText(file);
+    }
+  };
+
+  const handleExportJson = () => {
+    const data = JSON.stringify({ userName, trackerData }, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `Jurnal_Ramadhan_${userName}.json`;
+    link.click();
+  };
+
+  const handlePrintRekap = () => {
+    window.print();
+  };
+
+  const toggleIbadah = (day, type) => {
+    setTrackerData(prev => ({
+      ...prev,
+      [day]: {
+        ...(prev[day] || { 
+          puasa: false, 
+          sh_subuh: false, sh_zuhur: false, sh_asar: false, sh_magrib: false, sh_isya: false,
+          tarawih: false, tadarus: false 
+        }),
+        [type]: !prev[day]?.[type]
+      }
+    }));
+  };
+
+  // Helper untuk menghitung progres sholat harian
+  const getSholatProgress = (day) => {
+    const data = trackerData[day] || {};
+    const sholatKeys = ['sh_subuh', 'sh_zuhur', 'sh_asar', 'sh_magrib', 'sh_isya'];
+    const done = sholatKeys.filter(k => data[k]).length;
+    return done;
+  };
+
+  if (isFirstOpen) {
+    return (
+      <div className="min-h-screen bg-emerald-50 flex items-center justify-center p-6 font-sans">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }} 
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-white p-8 rounded-3xl shadow-xl w-full max-w-md text-center border-b-8 border-emerald-200"
+        >
+          <div className="flex justify-center mb-6">
+            <div className="bg-emerald-100 p-4 rounded-full">
+              <Moon className="w-12 h-12 text-emerald-600 fill-emerald-500" />
+            </div>
+          </div>
+          <h1 className="text-2xl font-bold text-emerald-800 mb-2">Jurnal Ramadhan</h1>
+          <p className="text-emerald-600 mb-8">Kabupaten Musi Rawas</p>
+          
+          <form onSubmit={handleInitialSubmit} className="space-y-4">
+            <input 
+              name="name"
+              type="text" 
+              placeholder="Siapa namamu?" 
+              required
+              className="w-full p-4 rounded-2xl border-2 border-emerald-100 focus:border-emerald-500 focus:outline-none transition-all text-center text-lg bg-emerald-50/30"
+            />
+            <button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-2xl transition-all shadow-lg">
+              Mulai Sekarang
+            </button>
+          </form>
+
+          <div className="mt-6 pt-6 border-t border-emerald-50">
+            <label className="text-sm text-emerald-500 cursor-pointer hover:underline flex items-center justify-center gap-2">
+              <Upload size={16} /> Impor data lama
+              <input type="file" accept=".json" onChange={handleImport} className="hidden" />
+            </label>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-emerald-50 pb-24 font-sans text-slate-800 overflow-x-hidden">
+      {/* Print-only View */}
+      <div className="hidden print:block p-8">
+        <h1 className="text-2xl font-bold mb-4 text-center">Rekap Ibadah Ramadhan: {userName}</h1>
+        <table className="w-full border-collapse border border-slate-300">
+          <thead>
+            <tr className="bg-slate-100">
+              <th className="border border-slate-300 p-2 text-center">Hari</th>
+              <th className="border border-slate-300 p-2 text-center">Puasa</th>
+              <th className="border border-slate-300 p-2 text-center">Subuh</th>
+              <th className="border border-slate-300 p-2 text-center">Zuhur</th>
+              <th className="border border-slate-300 p-2 text-center">Asar</th>
+              <th className="border border-slate-300 p-2 text-center">Magrib</th>
+              <th className="border border-slate-300 p-2 text-center">Isya</th>
+              <th className="border border-slate-300 p-2 text-center">Tarawih</th>
+              <th className="border border-slate-300 p-2 text-center">Tadarus</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PRAYER_SCHEDULE.map(d => (
+              <tr key={d.hari}>
+                <td className="border border-slate-300 p-2 text-center">{d.hari}</td>
+                <td className="border border-slate-300 p-2 text-center">{trackerData[d.hari]?.puasa ? '✓' : '-'}</td>
+                <td className="border border-slate-300 p-2 text-center">{trackerData[d.hari]?.sh_subuh ? '✓' : '-'}</td>
+                <td className="border border-slate-300 p-2 text-center">{trackerData[d.hari]?.sh_zuhur ? '✓' : '-'}</td>
+                <td className="border border-slate-300 p-2 text-center">{trackerData[d.hari]?.sh_asar ? '✓' : '-'}</td>
+                <td className="border border-slate-300 p-2 text-center">{trackerData[d.hari]?.sh_magrib ? '✓' : '-'}</td>
+                <td className="border border-slate-300 p-2 text-center">{trackerData[d.hari]?.sh_isya ? '✓' : '-'}</td>
+                <td className="border border-slate-300 p-2 text-center">{trackerData[d.hari]?.tarawih ? '✓' : '-'}</td>
+                <td className="border border-slate-300 p-2 text-center">{trackerData[d.hari]?.tadarus ? '✓' : '-'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="print:hidden">
+        {/* Header */}
+        <header className="bg-emerald-600 p-6 rounded-b-[3rem] shadow-lg relative overflow-hidden">
+          <div className="absolute top-[-20px] right-[-20px] text-emerald-500 opacity-20">
+            <Moon size={120} fill="currentColor" />
+          </div>
+          <div className="relative z-10 flex items-center gap-4 text-white">
+            <div className="bg-white/20 p-3 rounded-2xl backdrop-blur-md">
+              <User size={24} />
+            </div>
+            <div>
+              <p className="text-emerald-100 text-xs">Marhaban ya Ramadhan,</p>
+              <h2 className="text-xl font-bold">{userName}</h2>
+            </div>
+          </div>
+        </header>
+
+        {/* Main Content */}
+        <main className="p-6 max-w-2xl mx-auto">
+          <AnimatePresence mode="wait">
+            {activeTab === 'tracking' && (
+              <motion.div 
+                key="tracking"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="space-y-4"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-bold text-emerald-900 flex items-center gap-2">
+                    <Star className="text-amber-500 fill-amber-400" size={20} />
+                    Tracker Ibadah
+                  </h3>
+                  <span className="bg-emerald-100 text-emerald-700 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-widest">1447 H</span>
+                </div>
+                
+                <div className="grid grid-cols-4 sm:grid-cols-5 gap-3">
+                  {PRAYER_SCHEDULE.map((day) => {
+                    const sholatDone = getSholatProgress(day.hari);
+                    return (
+                      <motion.button
+                        key={day.hari}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setSelectedDay(day.hari)}
+                        className={`h-24 rounded-2xl flex flex-col items-center justify-center border-2 transition-all relative ${
+                          selectedDay === day.hari 
+                            ? 'bg-emerald-600 border-emerald-600 text-white shadow-md' 
+                            : (trackerData[day.hari]?.puasa ? 'bg-white border-emerald-500 shadow-sm' : 'bg-white border-emerald-100 opacity-80')
+                        }`}
+                      >
+                        <span className="text-[10px] opacity-60 font-bold uppercase">Hari</span>
+                        <span className="text-xl font-black">{day.hari}</span>
+                        
+                        {/* Sholat Indicator Mini Dots */}
+                        <div className="flex gap-0.5 mt-1">
+                          {[1,2,3,4,5].map(i => (
+                            <div key={i} className={`w-1.5 h-1.5 rounded-full ${i <= sholatDone ? (selectedDay === day.hari ? 'bg-white' : 'bg-emerald-500') : 'bg-slate-200'}`} />
+                          ))}
+                        </div>
+
+                        {trackerData[day.hari]?.puasa && (
+                          <div className="absolute -top-1 -right-1 bg-emerald-500 text-white rounded-full p-0.5 shadow-sm">
+                            <CheckCircle2 size={12} />
+                          </div>
+                        )}
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === 'prayer' && (
+              <motion.div 
+                key="prayer"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="space-y-6"
+              >
+                <div className="bg-white p-6 rounded-[2.5rem] shadow-sm border-2 border-emerald-100">
+                  <div className="flex items-center gap-2 text-emerald-800 mb-6 font-bold">
+                    <MapPin size={18} className="text-emerald-600" />
+                    <span>Musi Rawas, Sumsel</span>
+                  </div>
+                  
+                  {(() => {
+                    const today = PRAYER_SCHEDULE[0]; 
+                    return (
+                      <div className="space-y-4">
+                        <div className="text-center mb-8 bg-emerald-50 py-4 rounded-3xl">
+                          <p className="text-emerald-700 text-xs font-bold uppercase tracking-widest mb-1">{today.tgl}</p>
+                          <h4 className="text-3xl font-black text-emerald-800 tracking-tight">Hari ke-{today.hari}</h4>
+                        </div>
+                        
+                        <div className="grid grid-cols-2 gap-4">
+                          {['Imsak', 'Subuh', 'Zuhur', 'Asar', 'Magrib', 'Isya'].map(key => (
+                            <div key={key} className="bg-white p-4 rounded-3xl border border-emerald-50 flex flex-col items-center justify-center shadow-sm">
+                              <span className="text-slate-400 text-[10px] font-bold uppercase mb-1">{key}</span>
+                              <span className="font-black text-emerald-700 text-lg">{today[key.toLowerCase()]}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === 'dua' && (
+              <motion.div 
+                key="dua"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="space-y-4"
+              >
+                <h3 className="text-lg font-bold text-emerald-900 mb-4">Do'a Harian</h3>
+                {DOA_HARIAN.map((item, idx) => (
+                  <div key={idx} className="bg-white p-6 rounded-[2.5rem] shadow-sm border-2 border-emerald-100 space-y-4">
+                    <div className="flex items-center gap-2 text-emerald-600 font-bold bg-emerald-50 w-fit px-4 py-1 rounded-full">
+                      <Heart size={14} fill="currentColor" />
+                      <span className="text-sm">{item.doa}</span>
+                    </div>
+                    <p className="text-right text-2xl font-serif leading-loose text-emerald-900 pr-2" dir="rtl">
+                      {item.arab}
+                    </p>
+                    <div className="space-y-2 pt-2">
+                      <p className="text-xs italic text-emerald-700">{item.latin}</p>
+                      <p className="text-sm text-slate-600">"{item.arti}"</p>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+
+            {activeTab === 'backup' && (
+              <motion.div 
+                key="backup"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="space-y-4"
+              >
+                <h3 className="text-lg font-bold text-emerald-900 mb-4">Pusat Data</h3>
+                
+                <div className="bg-white rounded-[2.5rem] border-2 border-emerald-100 overflow-hidden">
+                  <button onClick={handleExportJson} className="w-full p-6 flex items-center justify-between hover:bg-emerald-50 border-b border-emerald-50 group">
+                    <div className="flex items-center gap-4">
+                      <div className="p-3 bg-blue-100 text-blue-600 rounded-2xl group-hover:scale-110 transition-transform">
+                        <Download size={20} />
+                      </div>
+                      <div className="text-left">
+                        <p className="font-bold text-slate-800">Backup (.json)</p>
+                        <p className="text-xs text-slate-400">Simpan progress ke file</p>
+                      </div>
+                    </div>
+                    <ChevronRight size={18} className="text-slate-300" />
+                  </button>
+
+                  <label className="w-full p-6 flex items-center justify-between hover:bg-emerald-50 border-b border-emerald-50 cursor-pointer group">
+                    <div className="flex items-center gap-4">
+                      <div className="p-3 bg-amber-100 text-amber-600 rounded-2xl group-hover:scale-110 transition-transform">
+                        <Upload size={20} />
+                      </div>
+                      <div className="text-left">
+                        <p className="font-bold text-slate-800">Impor Data</p>
+                        <p className="text-xs text-slate-400">Gunakan file backup lama</p>
+                      </div>
+                    </div>
+                    <input type="file" accept=".json" onChange={handleImport} className="hidden" />
+                    <ChevronRight size={18} className="text-slate-300" />
+                  </label>
+
+                  <button onClick={handlePrintRekap} className="w-full p-6 flex items-center justify-between hover:bg-emerald-50 group">
+                    <div className="flex items-center gap-4">
+                      <div className="p-3 bg-rose-100 text-rose-600 rounded-2xl group-hover:scale-110 transition-transform">
+                        <FileText size={20} />
+                      </div>
+                      <div className="text-left">
+                        <p className="font-bold text-slate-800">Rekap Ibadah</p>
+                        <p className="text-xs text-slate-400">Cetak atau simpan PDF</p>
+                      </div>
+                    </div>
+                    <ChevronRight size={18} className="text-slate-300" />
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </main>
+
+        {/* Modal Ibadah */}
+        <AnimatePresence>
+          {selectedDay && (
+            <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-6">
+              <motion.div 
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                className="absolute inset-0 bg-emerald-900/40 backdrop-blur-sm"
+                onClick={() => setSelectedDay(null)}
+              />
+              <motion.div 
+                initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
+                className="relative bg-white w-full max-w-lg rounded-t-[3rem] sm:rounded-[3rem] p-6 pb-12 sm:pb-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+              >
+                <div className="flex justify-between items-start mb-6">
+                  <div>
+                    <h4 className="text-2xl font-black text-emerald-800">Hari ke-{selectedDay}</h4>
+                    <p className="text-emerald-500 font-medium">{PRAYER_SCHEDULE[selectedDay-1].tgl}</p>
+                  </div>
+                  <button onClick={() => setSelectedDay(null)} className="p-2 bg-slate-100 rounded-full text-slate-400">
+                    <X size={20} />
+                  </button>
+                </div>
+
+                <div className="space-y-6">
+                  {/* Puasa Section */}
+                  <div>
+                    <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-3">Utama</p>
+                    <button
+                      onClick={() => toggleIbadah(selectedDay, 'puasa')}
+                      className={`w-full p-5 rounded-3xl border-2 flex items-center gap-4 transition-all ${
+                        trackerData[selectedDay]?.puasa 
+                          ? 'bg-amber-500 border-amber-500 text-white shadow-lg shadow-amber-100' 
+                          : 'bg-white border-slate-100 text-slate-500 hover:border-amber-200'
+                      }`}
+                    >
+                      <Sun size={20} fill={trackerData[selectedDay]?.puasa ? "currentColor" : "none"} />
+                      <span className="font-bold text-lg">Puasa Ramadhan</span>
+                    </button>
+                  </div>
+
+                  {/* Sholat 5 Waktu Section */}
+                  <div>
+                    <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-3">Sholat Fardhu ({getSholatProgress(selectedDay)}/5)</p>
+                    <div className="grid grid-cols-1 gap-2">
+                      {[
+                        { id: 'sh_subuh', label: 'Subuh' },
+                        { id: 'sh_zuhur', label: 'Zuhur' },
+                        { id: 'sh_asar', label: 'Asar' },
+                        { id: 'sh_magrib', label: 'Magrib' },
+                        { id: 'sh_isya', label: 'Isya' }
+                      ].map(sh => (
+                        <button
+                          key={sh.id}
+                          onClick={() => toggleIbadah(selectedDay, sh.id)}
+                          className={`p-4 rounded-2xl border-2 flex items-center justify-between transition-all ${
+                            trackerData[selectedDay]?.[sh.id] 
+                              ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm' 
+                              : 'bg-white border-emerald-50 text-slate-400'
+                          }`}
+                        >
+                          <span className="font-bold">{sh.label}</span>
+                          {trackerData[selectedDay]?.[sh.id] ? <CheckCircle2 size={18} /> : <div className="w-5 h-5 rounded-full border-2 border-slate-100" />}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Lainnya Section */}
+                  <div>
+                    <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-3">Sunnah & Tilawah</p>
+                    <div className="grid grid-cols-2 gap-3">
+                      {[
+                        { id: 'tarawih', label: 'Tarawih', icon: <Moon size={18} /> },
+                        { id: 'tadarus', label: 'Tadarus', icon: <BookOpen size={18} /> }
+                      ].map(item => (
+                        <button
+                          key={item.id}
+                          onClick={() => toggleIbadah(selectedDay, item.id)}
+                          className={`p-4 rounded-2xl border-2 flex flex-col items-center gap-2 transition-all ${
+                            trackerData[selectedDay]?.[item.id] 
+                              ? 'bg-emerald-100 border-emerald-200 text-emerald-700' 
+                              : 'bg-white border-slate-100 text-slate-400'
+                          }`}
+                        >
+                          {item.icon}
+                          <span className="font-bold text-sm">{item.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <button onClick={() => setSelectedDay(null)} className="w-full mt-8 py-4 bg-emerald-600 text-white rounded-2xl font-black uppercase tracking-widest hover:bg-emerald-700 transition-colors shadow-lg">
+                  Selesai
+                </button>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+
+        {/* Navigation */}
+        <nav className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-xl border-t border-emerald-100 px-6 py-4 z-50">
+          <div className="max-w-md mx-auto flex justify-between items-center">
+            {[
+              { id: 'tracking', icon: <Calendar />, label: 'Ibadah' },
+              { id: 'prayer', icon: <Clock />, label: 'Jadwal' },
+              { id: 'dua', icon: <BookOpen />, label: 'Doa' },
+              { id: 'backup', icon: <Settings />, label: 'Data' }
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex flex-col items-center gap-1 transition-all ${
+                  activeTab === tab.id ? 'text-emerald-600 scale-110' : 'text-slate-300'
+                }`}
+              >
+                {tab.icon}
+                <span className="text-[10px] font-bold uppercase tracking-tighter">{tab.label}</span>
+              </button>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </div>
+  );
+}
+-->
